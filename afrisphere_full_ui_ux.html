@@ -1,0 +1,789 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --p1:#6c3fc5;--p2:#8b5cf6;--p3:#a78bfa;--pl:#f5f0ff;--pd:#2d1b69;
+  --a1:#f59e0b;--a2:#fbbf24;--al:#fffbeb;--ad:#92400e;
+  --t1:#0f766e;--tl:#f0fdfa;
+  --r1:#dc2626;--rl:#fef2f2;
+  --g1:#16a34a;--gl:#f0fdf4;
+  --txt1:#111827;--txt2:#374151;--txt3:#6b7280;--txt4:#9ca3af;
+  --bg1:#ffffff;--bg2:#f9fafb;--bg3:#f3f0ff;
+  --bd:#e5e7eb;--bd2:#d1d5db;
+  --rad:12px;--rad2:8px;--rad3:20px;
+  font-family:'Inter',sans-serif;
+}
+.shell{width:100%;max-width:1200px;margin:0 auto;padding:16px}
+.vt{display:flex;gap:8px;margin-bottom:16px;background:var(--bg2);border-radius:var(--rad3);padding:4px;width:fit-content}
+.vb{padding:8px 18px;border-radius:var(--rad3);border:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:500;background:transparent;color:var(--txt3);transition:.2s}
+.vb.active{background:var(--p1);color:#fff}
+.nav-p{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.np{padding:7px 14px;border-radius:var(--rad3);border:1.5px solid var(--bd);cursor:pointer;font-size:12px;font-weight:500;background:var(--bg1);color:var(--txt2);transition:.2s;font-family:inherit}
+.np.active,.np:hover{background:var(--p1);color:#fff;border-color:var(--p1)}
+.pg{display:none}.pg.active{display:block}
+
+/* web frame */
+.wf{border:1.5px solid var(--bd);border-radius:var(--rad);overflow:hidden}
+.wtb{background:var(--p1);padding:0 24px;height:54px;display:flex;align-items:center;justify-content:space-between}
+.wl{font-family:'Syne',sans-serif;color:#fff;font-size:19px;font-weight:800;letter-spacing:-.5px}
+.wl span{color:#c4b5fd}
+.wna a{color:rgba(255,255,255,.7);font-size:13px;padding:6px 11px;border-radius:6px;cursor:pointer;margin-left:2px;text-decoration:none}
+.wna a:hover,.wna a.active{color:#fff;background:rgba(255,255,255,.15)}
+.wb{display:grid;grid-template-columns:210px 1fr;min-height:580px;max-height:720px;overflow:hidden}
+.sb{background:var(--bg1);border-right:1px solid var(--bd);padding:14px 10px;overflow-y:auto}
+.sbl{font-size:10px;font-weight:600;letter-spacing:.8px;color:var(--txt4);text-transform:uppercase;padding:0 8px;margin-bottom:5px;margin-top:14px}
+.sbl:first-child{margin-top:0}
+.si{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--txt2);margin-bottom:1px;transition:.15s}
+.si i{font-size:16px;width:18px;text-align:center;color:var(--txt3)}
+.si:hover,.si.active{background:var(--pl);color:var(--p1)}
+.si.active i,.si:hover i{color:var(--p1)}
+.sbadge{margin-left:auto;background:var(--p1);color:#fff;font-size:10px;padding:2px 7px;border-radius:10px}
+.mc{overflow-y:auto;padding:22px;background:var(--bg2)}
+.pt{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--txt1);margin-bottom:4px}
+.ps{font-size:13px;color:var(--txt3);margin-bottom:20px}
+
+/* phone */
+.mw{display:flex;justify-content:center;gap:28px;flex-wrap:wrap}
+.pf{width:340px;border:7px solid #111827;border-radius:38px;overflow:hidden;background:#111827}
+.pn{height:26px;background:#111827;display:flex;align-items:center;justify-content:center}
+.np2{width:90px;height:16px;background:#0a0a0a;border-radius:10px}
+.ps2{background:var(--bg2);overflow-y:auto;max-height:580px}
+.pst{background:var(--p1);padding:5px 16px;display:flex;justify-content:space-between}
+.pst span{font-size:11px;color:rgba(255,255,255,.85);font-weight:500}
+.ptb{background:var(--p1);padding:10px 16px 14px;color:#fff}
+.ptbt{font-family:'Syne',sans-serif;font-size:17px;font-weight:700}
+.ptbs{font-size:11px;opacity:.75;margin-top:2px}
+.pb{padding:12px;background:var(--bg2)}
+.pnav{background:var(--bg1);border-top:1px solid var(--bd);padding:7px 0 3px;display:flex;justify-content:space-around}
+.pni{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:3px 10px;border-radius:7px}
+.pni i{font-size:19px;color:var(--txt3)}
+.pni span{font-size:9px;color:var(--txt3)}
+.pni.active i{color:var(--p1)}
+.pni.active span{color:var(--p1);font-weight:600}
+
+/* shared */
+.card{background:var(--bg1);border:1px solid var(--bd);border-radius:var(--rad);padding:16px;margin-bottom:12px}
+.csm{background:var(--bg1);border:1px solid var(--bd);border-radius:8px;padding:12px}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}
+.sc{background:var(--bg1);border:1px solid var(--bd);border-radius:var(--rad);padding:14px}
+.slb{font-size:11px;color:var(--txt3);font-weight:500;letter-spacing:.4px;margin-bottom:5px}
+.sv{font-size:24px;font-weight:700;font-family:'Syne',sans-serif;color:var(--txt1)}
+.stl{font-size:13px;font-weight:600;color:var(--txt1);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.stl a{font-size:12px;color:var(--p1);cursor:pointer;font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.tag{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:16px;font-size:11px;font-weight:500}
+.tp{background:var(--pl);color:var(--p1)}
+.ta{background:var(--al);color:var(--ad)}
+.tg{background:var(--gl);color:#15803d}
+.tr{background:var(--rl);color:var(--r1)}
+.tt{background:var(--tl);color:var(--t1)}
+.inp{width:100%;padding:8px 12px;border:1.5px solid var(--bd);border-radius:8px;font-family:inherit;font-size:13px;color:var(--txt1);background:var(--bg1);outline:none}
+.inp:focus{border-color:var(--p2)}
+.il{font-size:12px;font-weight:500;color:var(--txt2);margin-bottom:4px;display:block}
+.ig{margin-bottom:12px}
+.ir{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bp{background:var(--p1);color:#fff;border:none;padding:9px 18px;border-radius:8px;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.bs{background:transparent;color:var(--p1);border:1.5px solid var(--p1);padding:8px 16px;border-radius:8px;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.bg{background:transparent;border:1px solid var(--bd);color:var(--txt2);padding:6px 12px;border-radius:8px;font-family:inherit;font-size:12px;cursor:pointer}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.row:last-child{border-bottom:none}
+.tgl{position:relative;width:40px;height:22px;flex-shrink:0}
+.tgl input{opacity:0;width:0;height:0}
+.tsl{position:absolute;top:0;left:0;right:0;bottom:0;background:#d1d5db;border-radius:22px;cursor:pointer;transition:.3s}
+.tsl:before{content:"";position:absolute;height:16px;width:16px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.3s}
+input:checked+.tsl{background:var(--p1)}
+input:checked+.tsl:before{transform:translateX(18px)}
+.creator-card{background:var(--bg1);border:1px solid var(--bd);border-radius:var(--rad);padding:14px;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.post-card{background:var(--bg1);border:1px solid var(--bd);border-radius:var(--rad);padding:14px;margin-bottom:10px}
+.ph{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.pav{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;color:#fff}
+.pb2{font-size:13px;color:var(--txt2);line-height:1.6;margin-bottom:10px}
+.pact{display:flex;gap:16px}
+.pa{font-size:12px;color:var(--txt3);cursor:pointer;display:flex;align-items:center;gap:4px}
+.pa:hover{color:var(--p1)}
+.earn-bar{height:8px;background:var(--bd);border-radius:4px;overflow:hidden;margin-top:6px}
+.eb-fill{height:100%;border-radius:4px;background:var(--p2)}
+.market-item{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bd)}
+.market-item:last-child{border-bottom:none}
+.product-img{width:46px;height:46px;border-radius:8px;background:var(--pl);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.trust-score{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--txt3)}
+.trust-stars{color:var(--a1);font-size:12px}
+.chart-col{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1}
+.bar{width:100%;border-radius:4px 4px 0 0;min-width:18px}
+.bl{font-size:10px;color:var(--txt4)}
+.lang-badge{padding:4px 10px;border-radius:var(--rad3);font-size:11px;font-weight:500;border:1.5px solid var(--bd);color:var(--txt2);cursor:pointer}
+.lang-badge.active{background:var(--p1);color:#fff;border-color:var(--p1)}
+.notif-row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.notif-row:last-child{border-bottom:none}
+.ndot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.modq-item{background:var(--bg1);border:1px solid var(--bd);border-radius:8px;padding:12px;margin-bottom:8px}
+.escrow-step{display:flex;align-items:center;gap:10px;padding:8px 0}
+.es-num{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.rep-card{background:var(--bg1);border:1px solid var(--bd);border-radius:var(--rad);padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:14px}
+.ri{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+</style>
+
+<h2 class="sr-only">AfriSphere platform — full UI/UX design for all pages, mobile and web</h2>
+
+<div class="shell">
+
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+  <div>
+    <div style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--p1)">AfriSphere <span style="color:var(--txt3);font-size:14px;font-family:'Inter',sans-serif;font-weight:400">UI/UX Design System</span></div>
+    <div style="font-size:12px;color:var(--txt3);margin-top:2px">All pages · Mobile + Web · m.A.Njuguna 2026</div>
+  </div>
+  <div class="vt">
+    <button class="vb active" onclick="setView('web')">Web Platform</button>
+    <button class="vb" onclick="setView('mobile')">Mobile App</button>
+  </div>
+</div>
+
+<div class="nav-p" id="navp"></div>
+
+<!-- ══════════════ WEB PAGES ══════════════ -->
+<div id="web-pages">
+
+<!-- FEED / HOME -->
+<div class="pg active" id="w-feed">
+<div class="wf">
+  <div class="wtb">
+    <div class="wl">Afri<span>Sphere</span></div>
+    <div class="wna"><a class="active">Feed</a><a>Discover</a><a>Commerce</a><a>Creator Studio</a><a>Wallet</a></div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="background:rgba(255,255,255,.15);border-radius:20px;padding:6px 14px;display:flex;align-items:center;gap:6px"><i class="ti ti-search" style="font-size:14px;color:rgba(255,255,255,.7)" aria-hidden="true"></i><span style="font-size:13px;color:rgba(255,255,255,.7)">Search AfriSphere…</span></div>
+      <i class="ti ti-bell" style="font-size:20px;color:rgba(255,255,255,.8);cursor:pointer" aria-hidden="true"></i>
+      <div style="width:32px;height:32px;border-radius:50%;background:#c4b5fd;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--pd);cursor:pointer">AK</div>
+    </div>
+  </div>
+  <div class="wb">
+    <div class="sb">
+      <div class="sbl">Navigation</div>
+      <div class="si active"><i class="ti ti-home" aria-hidden="true"></i>Home feed</div>
+      <div class="si"><i class="ti ti-compass" aria-hidden="true"></i>Discover Africa</div>
+      <div class="si"><i class="ti ti-trending-up" aria-hidden="true"></i>Trending</div>
+      <div class="si"><i class="ti ti-users" aria-hidden="true"></i>Community</div>
+      <div class="sbl">Creator</div>
+      <div class="si"><i class="ti ti-video" aria-hidden="true"></i>My content</div>
+      <div class="si"><i class="ti ti-chart-bar" aria-hidden="true"></i>Analytics<span class="sbadge">3</span></div>
+      <div class="si"><i class="ti ti-currency-dollar" aria-hidden="true"></i>Earnings</div>
+      <div class="si"><i class="ti ti-building-store" aria-hidden="true"></i>Sponsorships</div>
+      <div class="sbl">Commerce</div>
+      <div class="si"><i class="ti ti-shopping-cart" aria-hidden="true"></i>Marketplace</div>
+      <div class="si"><i class="ti ti-shield-check" aria-hidden="true"></i>My orders</div>
+      <div class="si"><i class="ti ti-wallet" aria-hidden="true"></i>Wallet</div>
+      <div class="sbl">Community</div>
+      <div class="si"><i class="ti ti-messages" aria-hidden="true"></i>Direct messages</div>
+      <div class="si"><i class="ti ti-map-pin" aria-hidden="true"></i>Nearby<span class="sbadge">new</span></div>
+      <div class="si"><i class="ti ti-heart" aria-hidden="true"></i>Wellness</div>
+    </div>
+    <div class="mc">
+      <div class="two">
+        <div>
+          <div class="stl">African trending now <a>View all</a></div>
+          <div style="background:var(--p1);border-radius:var(--rad);padding:14px;color:#fff;margin-bottom:12px">
+            <div style="font-size:10px;opacity:.7;margin-bottom:4px">Trending in Nigeria · Yoruba</div>
+            <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:4px">#AfroBeatsSeason2026</div>
+            <div style="font-size:12px;opacity:.8">2.4M posts this week · Afrobeats creators dominating</div>
+          </div>
+          <div class="post-card">
+            <div class="ph">
+              <div class="pav" style="background:var(--p1)">TK</div>
+              <div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--txt1)">Temi Kola</div><div style="font-size:11px;color:var(--txt3)">Lagos, Nigeria · 2h ago · Yoruba</div></div>
+              <span class="tag tp">Creator</span>
+            </div>
+            <div class="pb2">Ọpọlọpọ eniyan fẹ mọ bii mo ṣe bẹrẹ iṣẹ afọmọ mi. Mọ wa fun mi — Yín yóò ṣàṣeyọrí! 🎵 New beat dropping Friday.<br><div style="margin-top:8px;background:var(--pl);border-radius:8px;height:80px;display:flex;align-items:center;justify-content:center;color:var(--p1);font-size:12px;font-weight:500"><i class="ti ti-player-play" aria-hidden="true" style="font-size:20px;margin-right:6px"></i> Audio preview · 0:42</div></div>
+            <div class="pact"><span class="pa"><i class="ti ti-heart" aria-hidden="true"></i> 4.2K</span><span class="pa"><i class="ti ti-message" aria-hidden="true"></i> 287</span><span class="pa"><i class="ti ti-share" aria-hidden="true"></i> 1.1K</span><span class="pa"><i class="ti ti-coin" aria-hidden="true"></i> Tip</span></div>
+          </div>
+          <div class="post-card">
+            <div class="ph">
+              <div class="pav" style="background:#0f766e">ZN</div>
+              <div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--txt1)">Zola Ndlovu</div><div style="font-size:11px;color:var(--txt3)">Johannesburg, SA · 4h ago · Zulu</div></div>
+              <span class="tag tt">Verified</span>
+            </div>
+            <div class="pb2">Ukubukeza kwami kwezinto ze-fashion ezikhanda e-Afrikha 🧵 — Amasokisi amatsha awathengwayo enganyelwe ngezimo ze-Afrika. Link e-bio!</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-bottom:10px">
+              <div style="background:var(--pl);border-radius:6px;height:60px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--p1)">Fashion 1</div>
+              <div style="background:var(--tl);border-radius:6px;height:60px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--t1)">Fashion 2</div>
+              <div style="background:var(--al);border-radius:6px;height:60px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--ad)">Fashion 3</div>
+            </div>
+            <div class="pact"><span class="pa"><i class="ti ti-heart" aria-hidden="true"></i> 8.7K</span><span class="pa"><i class="ti ti-message" aria-hidden="true"></i> 543</span><span class="pa"><i class="ti ti-shopping-bag" aria-hidden="true"></i> Shop</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="stl">AI content discovery <a>Settings</a></div>
+          <div style="background:var(--pl);border:1px solid rgba(139,92,246,.2);border-radius:var(--rad2);padding:12px;margin-bottom:12px">
+            <div style="font-size:11px;font-weight:600;color:var(--p1);margin-bottom:4px;display:flex;align-items:center;gap:5px"><i class="ti ti-robot" aria-hidden="true"></i> Recommended for you</div>
+            <div style="font-size:12px;color:var(--txt2)">Based on your location (Nairobi), language (Swahili), and interests (music, tech, fashion) — curated by AfriSphere AI</div>
+          </div>
+          <div class="stl">Trending creators <a>Follow all</a></div>
+          <div class="creator-card"><div class="av" style="background:var(--p1);color:#fff">AO</div><div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--txt1)">Amara Osei</div><div style="font-size:11px;color:var(--txt3)">Accra, Ghana · 240K followers</div></div><button class="bp" style="font-size:11px;padding:6px 14px">Follow</button></div>
+          <div class="creator-card"><div class="av" style="background:#0f766e;color:#fff">FD</div><div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--txt1)">Fatima Diallo</div><div style="font-size:11px;color:var(--txt3)">Dakar, Senegal · 180K followers</div></div><button class="bp" style="font-size:11px;padding:6px 14px">Follow</button></div>
+          <div class="creator-card"><div class="av" style="background:var(--a1);color:#fff">KC</div><div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--txt1)">Kwame Chirwa</div><div style="font-size:11px;color:var(--txt3)">Nairobi, Kenya · 95K followers</div></div><button class="bs" style="font-size:11px;padding:6px 14px">Following</button></div>
+          <div class="stl" style="margin-top:8px">Hyperlocal — Near Nairobi <a>See map</a></div>
+          <div class="card" style="padding:12px">
+            <div class="row" style="padding:8px 0"><i class="ti ti-map-pin" style="font-size:16px;color:var(--p1)" aria-hidden="true"></i><div style="flex:1;margin-left:6px"><div style="font-size:12px;font-weight:500;color:var(--txt1)">Nairobi Tech Creators Meetup</div><div style="font-size:11px;color:var(--txt3)">May 15 · iHub · 3.2km away</div></div><span class="tag tp" style="font-size:10px">Event</span></div>
+            <div class="row" style="padding:8px 0;border-bottom:none"><i class="ti ti-building-store" style="font-size:16px;color:var(--t1)" aria-hidden="true"></i><div style="flex:1;margin-left:6px"><div style="font-size:12px;font-weight:500;color:var(--txt1)">StyleKE — Verified seller</div><div style="font-size:11px;color:var(--txt3)">Westlands · 1.8km · 4.9 stars</div></div><span class="tag tt" style="font-size:10px">Nearby</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- CREATOR STUDIO -->
+<div class="pg" id="w-creator">
+<div class="wf">
+  <div class="wtb"><div class="wl">Afri<span>Sphere</span></div><div class="wna"><a>Feed</a><a>Discover</a><a>Commerce</a><a class="active">Creator Studio</a><a>Wallet</a></div><div style="display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;border-radius:50%;background:#c4b5fd;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--pd)">AK</div></div></div>
+  <div class="wb">
+    <div class="sb">
+      <div class="sbl">Creator Studio</div>
+      <div class="si active"><i class="ti ti-layout-dashboard" aria-hidden="true"></i>Dashboard</div>
+      <div class="si"><i class="ti ti-chart-line" aria-hidden="true"></i>Analytics</div>
+      <div class="si"><i class="ti ti-currency-dollar" aria-hidden="true"></i>Earnings</div>
+      <div class="si"><i class="ti ti-building-store" aria-hidden="true"></i>Sponsorships</div>
+      <div class="si"><i class="ti ti-users" aria-hidden="true"></i>Audience</div>
+      <div class="si"><i class="ti ti-star" aria-hidden="true"></i>Subscriptions</div>
+      <div class="si"><i class="ti ti-coin" aria-hidden="true"></i>Tipping</div>
+    </div>
+    <div class="mc">
+      <div class="pt">Creator Studio</div>
+      <div class="ps">Amara Kibe · Content creator · Nairobi · AI brand matching: 3 new matches</div>
+      <div class="sg">
+        <div class="sc"><div class="slb">Total earnings (May)</div><div class="sv" style="color:#16a34a">KSh 84,200</div><div style="font-size:11px;color:#16a34a;margin-top:3px"><i class="ti ti-arrow-up" aria-hidden="true" style="font-size:10px"></i> +34% vs April</div></div>
+        <div class="sc"><div class="slb">Followers</div><div class="sv">47.2K</div><div style="font-size:11px;color:var(--txt3);margin-top:3px">+820 this week</div></div>
+        <div class="sc"><div class="slb">Content views</div><div class="sv">1.2M</div><div style="font-size:11px;color:var(--p1);margin-top:3px">Top: Nairobi lifestyle</div></div>
+        <div class="sc"><div class="slb">Brand matches</div><div class="sv">3</div><div style="font-size:11px;color:var(--a1);margin-top:3px">New AI matches today</div></div>
+      </div>
+      <div class="two">
+        <div>
+          <div class="stl">AI brand matching <a>View all</a></div>
+          <div style="background:var(--pl);border:1px solid rgba(139,92,246,.25);border-radius:var(--rad);padding:14px;margin-bottom:10px">
+            <div style="font-size:10px;color:var(--p1);font-weight:600;margin-bottom:8px"><i class="ti ti-robot" aria-hidden="true"></i> AI matched — 94% compatibility</div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+              <div style="width:40px;height:40px;border-radius:8px;background:var(--p1);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700">SK</div>
+              <div><div style="font-size:13px;font-weight:600;color:var(--txt1)">Safaricom · Brand deal</div><div style="font-size:11px;color:var(--txt3)">Tech · Telecom · Kenya</div></div>
+            </div>
+            <div style="font-size:12px;color:var(--txt2);margin-bottom:10px">Campaign: "Internet kwa Kila Mtu" — looking for Nairobi tech creators with 30K+ followers. You match 94% of criteria.</div>
+            <div style="display:flex;gap:8px"><button class="bp" style="font-size:11px;flex:1;justify-content:center">Accept match</button><button class="bs" style="font-size:11px;flex:1;justify-content:center">Negotiate</button></div>
+          </div>
+          <div class="card" style="padding:12px">
+            <div style="font-size:12px;font-weight:600;color:var(--txt1);margin-bottom:8px">Earnings breakdown</div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;padding:7px 0;border-bottom:1px solid var(--bd)"><span style="color:var(--txt2)">M-Pesa direct payouts</span><span style="color:#16a34a;font-weight:500">KSh 42,000</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;padding:7px 0;border-bottom:1px solid var(--bd)"><span style="color:var(--txt2)">Sponsorship fees</span><span style="color:#16a34a;font-weight:500">KSh 28,500</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;padding:7px 0;border-bottom:1px solid var(--bd)"><span style="color:var(--txt2)">Subscriptions</span><span style="color:#16a34a;font-weight:500">KSh 9,200</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;padding:7px 0"><span style="color:var(--txt2)">Tips received</span><span style="color:#16a34a;font-weight:500">KSh 4,500</span></div>
+          </div>
+          <div class="stl">Local sponsorship marketplace <a>Browse</a></div>
+          <div class="card" style="padding:12px">
+            <div class="row" style="padding:7px 0"><div style="width:34px;height:34px;border-radius:8px;background:var(--al);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--ad)">KE</div><div style="flex:1;margin-left:8px"><div style="font-size:12px;font-weight:500;color:var(--txt1)">KenyaBreweries — Active campaign</div><div style="font-size:11px;color:var(--txt3)">Up to KSh 80K · Food/drink creators</div></div><span class="tag ta" style="font-size:10px">Apply</span></div>
+            <div class="row" style="padding:7px 0;border-bottom:none"><div style="width:34px;height:34px;border-radius:8px;background:var(--tl);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--t1)">JU</div><div style="flex:1;margin-left:8px"><div style="font-size:12px;font-weight:500;color:var(--txt1)">Jumia Kenya — Creator deal</div><div style="font-size:11px;color:var(--txt3)">Up to KSh 45K · E-commerce review</div></div><span class="tag tp" style="font-size:10px">Matched</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="stl">Audience analytics</div>
+          <div class="card">
+            <div style="font-size:12px;color:var(--txt3);margin-bottom:10px">Top audience regions</div>
+            <div style="display:flex;gap:4px;align-items:flex-end;height:90px;margin-bottom:8px">
+              <div class="chart-col"><div class="bar" style="height:90px;background:var(--p1)"></div><div class="bl">Kenya</div></div>
+              <div class="chart-col"><div class="bar" style="height:65px;background:var(--p3)"></div><div class="bl">Nigeria</div></div>
+              <div class="chart-col"><div class="bar" style="height:52px;background:var(--p3)"></div><div class="bl">SA</div></div>
+              <div class="chart-col"><div class="bar" style="height:38px;background:var(--p3)"></div><div class="bl">Ghana</div></div>
+              <div class="chart-col"><div class="bar" style="height:28px;background:var(--p3)"></div><div class="bl">Uganda</div></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <span style="font-size:11px;color:var(--txt3)">Top languages:</span>
+              <span class="tag tp" style="font-size:10px">Swahili 38%</span>
+              <span class="tag ta" style="font-size:10px">English 29%</span>
+              <span class="tag tg" style="font-size:10px">Yoruba 18%</span>
+            </div>
+          </div>
+          <div class="stl">Payout settings <a>Edit</a></div>
+          <div class="card" style="padding:12px">
+            <div class="row" style="padding:7px 0"><i class="ti ti-device-mobile" style="font-size:16px;color:var(--g1)" aria-hidden="true"></i><div style="flex:1;margin-left:8px"><div style="font-size:12px;font-weight:500;color:var(--txt1)">M-Pesa · +254 712 xxx xxx</div><div style="font-size:11px;color:var(--txt3)">Primary payout · Instant</div></div><span class="tag tg" style="font-size:10px">Active</span></div>
+            <div class="row" style="padding:7px 0;border-bottom:none"><i class="ti ti-building-bank" style="font-size:16px;color:var(--p1)" aria-hidden="true"></i><div style="flex:1;margin-left:8px"><div style="font-size:12px;font-weight:500;color:var(--txt1)">KCB Bank · KE xxxxxxxxx</div><div style="font-size:11px;color:var(--txt3)">Secondary · 1–2 business days</div></div><span class="tag tp" style="font-size:10px">Backup</span></div>
+          </div>
+          <div class="stl">Subscription tiers <a>Manage</a></div>
+          <div class="card" style="padding:12px">
+            <div class="row" style="padding:7px 0"><div style="width:28px;height:28px;border-radius:50%;background:var(--bd);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--txt2)">F</div><div style="flex:1;margin-left:8px"><div style="font-size:12px;font-weight:500;color:var(--txt1)">Fan — KSh 200/month</div><div style="font-size:11px;color:var(--txt3)">124 subscribers</div></div></div>
+            <div class="row" style="padding:7px 0;border-bottom:none"><div style="width:28px;height:28px;border-radius:50%;background:var(--p1);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff">V</div><div style="flex:1;margin-left:8px"><div style="font-size:12px;font-weight:500;color:var(--txt1)">VIP — KSh 800/month</div><div style="font-size:11px;color:var(--txt3)">31 subscribers</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- COMMERCE / MARKETPLACE -->
+<div class="pg" id="w-commerce">
+<div class="wf">
+  <div class="wtb"><div class="wl">Afri<span>Sphere</span></div><div class="wna"><a>Feed</a><a>Discover</a><a class="active">Commerce</a><a>Creator Studio</a><a>Wallet</a></div><div style="display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;border-radius:50%;background:#c4b5fd;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--pd)">AK</div></div></div>
+  <div class="wb">
+    <div class="sb">
+      <div class="sbl">Marketplace</div>
+      <div class="si active"><i class="ti ti-shopping-cart" aria-hidden="true"></i>Browse</div>
+      <div class="si"><i class="ti ti-shield-check" aria-hidden="true"></i>Escrow orders</div>
+      <div class="si"><i class="ti ti-package" aria-hidden="true"></i>My purchases</div>
+      <div class="si"><i class="ti ti-store" aria-hidden="true"></i>My store</div>
+      <div class="si"><i class="ti ti-truck" aria-hidden="true"></i>Delivery tracking</div>
+      <div class="sbl">Trust</div>
+      <div class="si"><i class="ti ti-id-badge" aria-hidden="true"></i>Verification</div>
+      <div class="si"><i class="ti ti-star" aria-hidden="true"></i>Reputation</div>
+    </div>
+    <div class="mc">
+      <div class="pt">AfriSphere Commerce</div>
+      <div class="ps">Secure buying and selling with escrow protection · AI-verified sellers</div>
+      <div style="background:var(--tl);border:1px solid rgba(15,118,110,.2);border-radius:var(--rad2);padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;gap:10px">
+        <i class="ti ti-shield-check" style="font-size:20px;color:var(--t1)" aria-hidden="true"></i>
+        <div><div style="font-size:13px;font-weight:500;color:var(--t1)">Escrow protection active on all transactions</div><div style="font-size:11px;color:#0f766e">Payment held safely until you confirm delivery. Zero fraud guarantee.</div></div>
+      </div>
+      <div class="two">
+        <div>
+          <div class="stl">Featured products</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+            <div class="csm"><div class="product-img" style="margin-bottom:8px;width:100%;height:80px;border-radius:8px;font-size:28px">👗</div><div style="font-size:13px;font-weight:500;color:var(--txt1)">Ankara dress set</div><div class="trust-score"><span class="trust-stars">★★★★★</span> 4.9 · Verified</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span style="font-size:13px;font-weight:700;color:var(--txt1)">KSh 3,500</span><button class="bp" style="font-size:11px;padding:5px 10px">Buy</button></div></div>
+            <div class="csm"><div class="product-img" style="margin-bottom:8px;width:100%;height:80px;border-radius:8px;font-size:28px">📱</div><div style="font-size:13px;font-weight:500;color:var(--txt1)">Phone accessories</div><div class="trust-score"><span class="trust-stars">★★★★</span> 4.6 · Verified</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span style="font-size:13px;font-weight:700;color:var(--txt1)">KSh 1,200</span><button class="bp" style="font-size:11px;padding:5px 10px">Buy</button></div></div>
+          </div>
+          <div class="stl">Escrow transaction flow</div>
+          <div class="card" style="padding:12px">
+            <div class="escrow-step"><div class="es-num" style="background:var(--p1);color:#fff">1</div><div style="flex:1"><div style="font-size:12px;font-weight:500;color:var(--txt1)">Buyer pays into escrow</div><div style="font-size:11px;color:var(--txt3)">M-Pesa / Airtel Money → Secure hold</div></div><span class="tag tg" style="font-size:10px">Done</span></div>
+            <div class="escrow-step"><div class="es-num" style="background:var(--p1);color:#fff">2</div><div style="flex:1"><div style="font-size:12px;font-weight:500;color:var(--txt1)">Seller ships product</div><div style="font-size:11px;color:var(--txt3)">Delivery tracking shared with buyer</div></div><span class="tag tg" style="font-size:10px">Done</span></div>
+            <div class="escrow-step"><div class="es-num" style="background:var(--a1);color:#fff">3</div><div style="flex:1"><div style="font-size:12px;font-weight:500;color:var(--txt1)">Buyer confirms receipt</div><div style="font-size:11px;color:var(--txt3)">Within 48 hours of delivery</div></div><span class="tag ta" style="font-size:10px">Pending</span></div>
+            <div class="escrow-step"><div class="es-num" style="background:var(--bd2);color:var(--txt3)">4</div><div style="flex:1"><div style="font-size:12px;font-weight:500;color:var(--txt3)">Payment released to seller</div><div style="font-size:11px;color:var(--txt4)">Instant M-Pesa payout</div></div><span class="tag" style="font-size:10px;background:var(--bd);color:var(--txt3)">Upcoming</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="stl">Seller verification</div>
+          <div class="card" style="padding:12px">
+            <div class="row" style="padding:7px 0"><i class="ti ti-phone-check" style="font-size:16px;color:var(--g1)" aria-hidden="true"></i><div style="flex:1;margin-left:8px"><div style="font-size:12px;font-weight:500;color:var(--txt1)">Phone verification</div><div style="font-size:11px;color:var(--txt3)">OTP confirmed</div></div><span class="tag tg" style="font-size:10px">Verified</span></div>
+            <div class="row" style="padding:7px 0"><i class="ti ti-id-badge" style="font-size:16px;color:var(--g1)" aria-hidden="true"></i><div style="flex:1;margin-left:8px"><div style="font-size:12px;font-weight:500;color:var(--txt1)">ID document</div><div style="font-size:11px;color:var(--txt3)">National ID / Passport</div></div><span class="tag tg" style="font-size:10px">Verified</span></div>
+            <div class="row" style="padding:7px 0"><i class="ti ti-robot" style="font-size:16px;color:var(--p1)" aria-hidden="true"></i><div style="flex:1;margin-left:8px"><div style="font-size:12px;font-weight:500;color:var(--txt1)">AI trust score</div><div style="font-size:11px;color:var(--txt3)">Behaviour + history analysis</div></div><div style="font-size:14px;font-weight:700;color:var(--g1)">92/100</div></div>
+            <div class="row" style="padding:7px 0;border-bottom:none"><i class="ti ti-star" style="font-size:16px;color:var(--a1)" aria-hidden="true"></i><div style="flex:1;margin-left:8px"><div style="font-size:12px;font-weight:500;color:var(--txt1)">Community rating</div><div style="font-size:11px;color:var(--txt3)">148 transactions · 0 disputes</div></div><div style="font-size:14px;font-weight:700;color:var(--txt1)">4.9 ★</div></div>
+          </div>
+          <div class="stl">Delivery tracking</div>
+          <div class="card" style="padding:12px">
+            <div style="font-size:12px;font-weight:500;color:var(--txt1);margin-bottom:8px">Order #ASC-29847 · Ankara dress</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;align-items:center;gap:8px"><div style="width:10px;height:10px;border-radius:50%;background:var(--g1);flex-shrink:0"></div><div style="font-size:11px;color:var(--txt1)">Order confirmed · May 8</div></div>
+              <div style="display:flex;align-items:center;gap:8px"><div style="width:10px;height:10px;border-radius:50%;background:var(--g1);flex-shrink:0"></div><div style="font-size:11px;color:var(--txt1)">Shipped via G4S · May 9</div></div>
+              <div style="display:flex;align-items:center;gap:8px"><div style="width:10px;height:10px;border-radius:50%;background:var(--a1);flex-shrink:0"></div><div style="font-size:11px;color:var(--txt1);font-weight:500">Out for delivery · Today</div></div>
+              <div style="display:flex;align-items:center;gap:8px"><div style="width:10px;height:10px;border-radius:50%;background:var(--bd2);flex-shrink:0"></div><div style="font-size:11px;color:var(--txt3)">Delivered — pending</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- WALLET -->
+<div class="pg" id="w-wallet">
+<div class="wf">
+  <div class="wtb"><div class="wl">Afri<span>Sphere</span></div><div class="wna"><a>Feed</a><a>Discover</a><a>Commerce</a><a>Creator Studio</a><a class="active">Wallet</a></div><div style="display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;border-radius:50%;background:#c4b5fd;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--pd)">AK</div></div></div>
+  <div class="wb">
+    <div class="sb">
+      <div class="sbl">Wallet</div>
+      <div class="si active"><i class="ti ti-wallet" aria-hidden="true"></i>Overview</div>
+      <div class="si"><i class="ti ti-arrow-down" aria-hidden="true"></i>Receive</div>
+      <div class="si"><i class="ti ti-arrow-up" aria-hidden="true"></i>Send / Withdraw</div>
+      <div class="si"><i class="ti ti-history" aria-hidden="true"></i>Transactions</div>
+      <div class="si"><i class="ti ti-coin" aria-hidden="true"></i>Tips received</div>
+    </div>
+    <div class="mc">
+      <div class="pt">AfriSphere Wallet</div>
+      <div class="ps">Mobile money · Cross-border · Instant creator payouts</div>
+      <div style="background:var(--p1);border-radius:var(--rad);padding:20px;color:#fff;margin-bottom:16px">
+        <div style="font-size:12px;opacity:.75;margin-bottom:6px">Available balance</div>
+        <div style="font-family:'Syne',sans-serif;font-size:40px;font-weight:800;margin-bottom:4px">KSh 84,200</div>
+        <div style="font-size:12px;opacity:.7">≈ USD 652 · Last updated now</div>
+        <div style="display:flex;gap:10px;margin-top:16px">
+          <button style="background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.4);color:#fff;padding:8px 18px;border-radius:8px;font-size:12px;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:5px"><i class="ti ti-arrow-up" aria-hidden="true"></i> Withdraw</button>
+          <button style="background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.4);color:#fff;padding:8px 18px;border-radius:8px;font-size:12px;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:5px"><i class="ti ti-arrow-down" aria-hidden="true"></i> Receive</button>
+          <button style="background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.4);color:#fff;padding:8px 18px;border-radius:8px;font-size:12px;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:5px"><i class="ti ti-arrows-right-left" aria-hidden="true"></i> Transfer</button>
+        </div>
+      </div>
+      <div class="two">
+        <div>
+          <div class="stl">Payment methods</div>
+          <div class="card" style="padding:12px">
+            <div class="row" style="padding:8px 0"><div style="width:36px;height:36px;border-radius:8px;background:var(--gl);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--g1)">MP</div><div style="flex:1;margin-left:8px"><div style="font-size:12px;font-weight:500;color:var(--txt1)">M-Pesa · +254 712 xxx xxx</div><div style="font-size:11px;color:var(--txt3)">Primary · Instant withdrawal</div></div><span class="tag tg" style="font-size:10px">Active</span></div>
+            <div class="row" style="padding:8px 0"><div style="width:36px;height:36px;border-radius:8px;background:var(--rl);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--r1)">AM</div><div style="flex:1;margin-left:8px"><div style="font-size:12px;font-weight:500;color:var(--txt1)">Airtel Money · +254 733 xxx xxx</div><div style="font-size:11px;color:var(--txt3)">Secondary</div></div><span class="tag" style="font-size:10px;background:var(--bd);color:var(--txt3)">Linked</span></div>
+            <div class="row" style="padding:8px 0;border-bottom:none"><div style="width:36px;height:36px;border-radius:8px;background:var(--pl);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--p1)">KCB</div><div style="flex:1;margin-left:8px"><div style="font-size:12px;font-weight:500;color:var(--txt1)">KCB Bank · xxxxx8492</div><div style="font-size:11px;color:var(--txt3)">Bank transfer · 1–2 days</div></div><span class="tag" style="font-size:10px;background:var(--bd);color:var(--txt3)">Linked</span></div>
+          </div>
+          <div class="stl">Recent transactions</div>
+          <div class="card" style="padding:12px">
+            <div class="row" style="padding:7px 0"><i class="ti ti-arrow-down" style="font-size:16px;color:var(--g1)" aria-hidden="true"></i><div style="flex:1;margin-left:8px"><div style="font-size:12px;font-weight:500;color:var(--txt1)">Brand deal — Safaricom</div><div style="font-size:11px;color:var(--txt3)">May 9 · Direct deposit</div></div><div style="font-size:13px;font-weight:600;color:var(--g1)">+28,500</div></div>
+            <div class="row" style="padding:7px 0"><i class="ti ti-coin" style="font-size:16px;color:var(--a1)" aria-hidden="true"></i><div style="flex:1;margin-left:8px"><div style="font-size:12px;font-weight:500;color:var(--txt1)">Tips — 14 supporters</div><div style="font-size:11px;color:var(--txt3)">May 8 · Aggregated</div></div><div style="font-size:13px;font-weight:600;color:var(--g1)">+4,500</div></div>
+            <div class="row" style="padding:7px 0;border-bottom:none"><i class="ti ti-arrow-up" style="font-size:16px;color:var(--r1)" aria-hidden="true"></i><div style="flex:1;margin-left:8px"><div style="font-size:12px;font-weight:500;color:var(--txt1)">Withdrawal to M-Pesa</div><div style="font-size:11px;color:var(--txt3)">May 7 · Instant</div></div><div style="font-size:13px;font-weight:600;color:var(--r1)">−20,000</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="stl">Cross-border payments</div>
+          <div class="card" style="padding:14px">
+            <div style="font-size:12px;color:var(--txt3);margin-bottom:12px">Send earnings across Africa — zero extra fees for creators</div>
+            <div class="ig"><span class="il">Send to</span><select class="inp"><option>Kenya · M-Pesa</option><option>Nigeria · Opay / GTBank</option><option>Ghana · MTN MoMo</option><option>Tanzania · M-Pesa TZ</option><option>Uganda · MTN MoMo</option></select></div>
+            <div class="ir"><div class="ig"><span class="il">Amount (KSh)</span><input class="inp" type="number" placeholder="0.00"></div><div class="ig"><span class="il">Recipient phone</span><input class="inp" type="tel" placeholder="+254…"></div></div>
+            <button class="bp" style="width:100%;justify-content:center;font-size:13px"><i class="ti ti-arrows-right-left" aria-hidden="true"></i> Send money</button>
+          </div>
+          <div class="stl">Tipping</div>
+          <div class="card" style="padding:12px">
+            <div style="font-size:12px;color:var(--txt3);margin-bottom:10px">This month's tips from your community</div>
+            <div style="display:flex;gap:4px;align-items:flex-end;height:70px;margin-bottom:8px">
+              <div class="chart-col"><div class="bar" style="height:35px;background:var(--p3)"></div><div class="bl">W1</div></div>
+              <div class="chart-col"><div class="bar" style="height:50px;background:var(--p3)"></div><div class="bl">W2</div></div>
+              <div class="chart-col"><div class="bar" style="height:42px;background:var(--p3)"></div><div class="bl">W3</div></div>
+              <div class="chart-col"><div class="bar" style="height:70px;background:var(--p1)"></div><div class="bl">W4</div></div>
+            </div>
+            <div style="font-size:12px;font-weight:500;color:var(--txt1)">Total tips May: <span style="color:var(--g1)">KSh 4,500</span> from <span style="color:var(--p1)">47 supporters</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MODERATION / SAFETY -->
+<div class="pg" id="w-safety">
+<div class="wf">
+  <div class="wtb"><div class="wl">Afri<span>Sphere</span></div><div class="wna"><a>Feed</a><a>Discover</a><a>Commerce</a><a class="active">Safety</a><a>Wallet</a></div><div style="display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;border-radius:50%;background:#c4b5fd;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--pd)">AK</div></div></div>
+  <div class="wb">
+    <div class="sb">
+      <div class="sbl">Safety</div>
+      <div class="si active"><i class="ti ti-shield" aria-hidden="true"></i>Safety overview</div>
+      <div class="si"><i class="ti ti-robot" aria-hidden="true"></i>AI moderation</div>
+      <div class="si"><i class="ti ti-language" aria-hidden="true"></i>Language AI</div>
+      <div class="si"><i class="ti ti-heart" aria-hidden="true"></i>Wellness spaces</div>
+      <div class="si"><i class="ti ti-flag" aria-hidden="true"></i>Report content</div>
+    </div>
+    <div class="mc">
+      <div class="pt">Safety & moderation</div>
+      <div class="ps">AI toxicity detection · African language moderation · Wellness communities</div>
+      <div class="sg">
+        <div class="sc"><div class="slb">Content reviewed today</div><div class="sv">14,820</div><div style="font-size:11px;color:var(--txt3);margin-top:3px">By AI + community</div></div>
+        <div class="sc"><div class="slb">Harmful posts removed</div><div class="sv" style="color:var(--r1)">127</div><div style="font-size:11px;color:var(--txt3);margin-top:3px">Hate speech, tribal slurs</div></div>
+        <div class="sc"><div class="slb">Languages moderated</div><div class="sv">7</div><div style="font-size:11px;color:var(--p1);margin-top:3px">Sw, Yo, Ha, Zu, Ki, Lu, Am</div></div>
+        <div class="sc"><div class="slb">AI accuracy</div><div class="sv">91%</div><div style="font-size:11px;color:var(--g1);margin-top:3px">F1-score across languages</div></div>
+      </div>
+      <div class="two">
+        <div>
+          <div class="stl">AI moderation queue <a>Review all</a></div>
+          <div class="modq-item"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:10px;background:var(--rl);color:var(--r1);padding:2px 8px;border-radius:8px;font-weight:600">HATE SPEECH · Yoruba</span><span style="font-size:10px;color:var(--txt4)">98% confidence</span></div><div style="font-size:12px;color:var(--txt2);margin-bottom:8px">Flagged post contains tribal slur targeting Igbo community. Context: political discussion thread.</div><div style="display:flex;gap:6px"><button class="bp" style="font-size:11px;padding:5px 12px;background:var(--r1)"><i class="ti ti-trash" aria-hidden="true"></i> Remove</button><button class="bs" style="font-size:11px;padding:5px 12px"><i class="ti ti-eye" aria-hidden="true"></i> Review</button><button class="bg" style="font-size:11px">Dismiss</button></div></div>
+          <div class="modq-item"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:10px;background:var(--al);color:var(--ad);padding:2px 8px;border-radius:8px;font-weight:600">CYBERBULLYING · Swahili</span><span style="font-size:10px;color:var(--txt4)">84% confidence</span></div><div style="font-size:12px;color:var(--txt2);margin-bottom:8px">Repeated targeted harassment of user @nasrin_ke in comments. Sheng language harassment detected.</div><div style="display:flex;gap:6px"><button class="bp" style="font-size:11px;padding:5px 12px;background:var(--a1)"><i class="ti ti-user-off" aria-hidden="true"></i> Warn user</button><button class="bg" style="font-size:11px">Dismiss</button></div></div>
+          <div class="stl" style="margin-top:8px">Language AI support</div>
+          <div class="card" style="padding:12px">
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">
+              <span class="lang-badge active">Swahili</span><span class="lang-badge active">Yoruba</span><span class="lang-badge active">Hausa</span><span class="lang-badge active">Zulu</span><span class="lang-badge active">Kikuyu</span><span class="lang-badge active">Luo</span><span class="lang-badge active">Amharic</span>
+            </div>
+            <div style="font-size:12px;color:var(--txt2);line-height:1.5">Real-time translation, AI captions, speech-to-text, and toxicity detection across all supported languages. Voice-to-text optimised for African accents.</div>
+          </div>
+        </div>
+        <div>
+          <div class="stl">Wellness communities <a>Manage</a></div>
+          <div style="background:var(--pl);border:1px solid rgba(139,92,246,.2);border-radius:var(--rad);padding:14px;margin-bottom:10px">
+            <div style="font-size:13px;font-weight:600;color:var(--p1);margin-bottom:4px;display:flex;align-items:center;gap:6px"><i class="ti ti-heart" aria-hidden="true"></i> Anonymous wellness spaces</div>
+            <div style="font-size:12px;color:var(--txt2);margin-bottom:10px;line-height:1.5">Safe, anonymous communities with AI-assisted moderation. Zero data used for advertising. Professional referral pathways integrated.</div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="background:var(--bg1);border-radius:8px;padding:10px;display:flex;align-items:center;gap:8px"><i class="ti ti-users" style="font-size:16px;color:var(--p1)" aria-hidden="true"></i><div style="flex:1"><div style="font-size:12px;font-weight:500;color:var(--txt1)">Youth mental health (anonymous)</div><div style="font-size:11px;color:var(--txt3)">2.4K members · AI moderated</div></div></div>
+              <div style="background:var(--bg1);border-radius:8px;padding:10px;display:flex;align-items:center;gap:8px"><i class="ti ti-heart" style="font-size:16px;color:var(--r1)" aria-hidden="true"></i><div style="flex:1"><div style="font-size:12px;font-weight:500;color:var(--txt1)">Creator burnout support</div><div style="font-size:11px;color:var(--txt3)">890 members · Safe space</div></div></div>
+            </div>
+          </div>
+          <div class="stl">Digital identity</div>
+          <div class="card" style="padding:12px">
+            <div class="row" style="padding:7px 0"><i class="ti ti-id-badge" style="font-size:16px;color:var(--g1)" aria-hidden="true"></i><div style="flex:1;margin-left:8px"><div style="font-size:12px;font-weight:500;color:var(--txt1)">Identity verified</div><div style="font-size:11px;color:var(--txt3)">National ID + phone + liveness check</div></div><span class="tag tg" style="font-size:10px">Verified</span></div>
+            <div class="row" style="padding:7px 0"><i class="ti ti-star" style="font-size:16px;color:var(--a1)" aria-hidden="true"></i><div style="flex:1;margin-left:8px"><div style="font-size:12px;font-weight:500;color:var(--txt1)">Reputation profile</div><div style="font-size:11px;color:var(--txt3)">148 transactions · 4.9 rating</div></div><div style="font-size:14px;font-weight:700;color:var(--txt1)">4.9★</div></div>
+            <div class="row" style="padding:7px 0;border-bottom:none"><i class="ti ti-lock" style="font-size:16px;color:var(--p1)" aria-hidden="true"></i><div style="flex:1;margin-left:8px"><div style="font-size:12px;font-weight:500;color:var(--txt1)">Privacy controls</div><div style="font-size:11px;color:var(--txt3)">Data usage · Content visibility</div></div><button class="bg" style="font-size:11px">Manage</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+</div><!-- /web-pages -->
+
+<!-- ══════════════ MOBILE PAGES ══════════════ -->
+<div id="mobile-pages" style="display:none">
+<div class="mw">
+
+<!-- PHONE 1: Feed -->
+<div style="text-align:center">
+  <div style="font-size:11px;color:var(--txt3);margin-bottom:8px;font-weight:500">Home feed</div>
+  <div class="pf">
+    <div class="pn"><div class="np2"></div></div>
+    <div class="ps2">
+      <div class="pst"><span>9:41</span><span><i class="ti ti-wifi" style="font-size:11px"></i></span></div>
+      <div style="background:var(--p1);padding:10px 16px;display:flex;align-items:center;justify-content:space-between">
+        <div style="font-family:'Syne',sans-serif;font-size:19px;font-weight:800;color:#fff">Afri<span style="color:#c4b5fd">Sphere</span></div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <i class="ti ti-search" style="font-size:19px;color:rgba(255,255,255,.8)" aria-hidden="true"></i>
+          <i class="ti ti-bell" style="font-size:19px;color:rgba(255,255,255,.8)" aria-hidden="true"></i>
+        </div>
+      </div>
+      <div style="background:var(--p1);padding:8px 16px 12px;display:flex;gap:8px;overflow-x:auto">
+        <div style="flex-shrink:0;text-align:center"><div style="width:44px;height:44px;border-radius:50%;background:#c4b5fd;border:2px solid #fff;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--pd)">TK</div><div style="font-size:9px;color:rgba(255,255,255,.8)">Temi</div></div>
+        <div style="flex-shrink:0;text-align:center"><div style="width:44px;height:44px;border-radius:50%;background:var(--a1);border:2px solid #fff;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff">AO</div><div style="font-size:9px;color:rgba(255,255,255,.8)">Amara</div></div>
+        <div style="flex-shrink:0;text-align:center"><div style="width:44px;height:44px;border-radius:50%;background:#0f766e;border:2px solid #fff;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff">ZN</div><div style="font-size:9px;color:rgba(255,255,255,.8)">Zola</div></div>
+        <div style="flex-shrink:0;text-align:center"><div style="width:44px;height:44px;border-radius:50%;background:var(--r1);border:2px solid #fff;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff">FD</div><div style="font-size:9px;color:rgba(255,255,255,.8)">Fatima</div></div>
+      </div>
+      <div class="pb">
+        <div style="background:var(--p1);border-radius:8px;padding:10px 12px;margin-bottom:10px;color:#fff">
+          <div style="font-size:10px;opacity:.75;margin-bottom:2px">Trending in Kenya</div>
+          <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700">#NairobiCreators</div>
+          <div style="font-size:11px;opacity:.8;margin-top:2px">840K posts · AI curated for you</div>
+        </div>
+        <div class="post-card" style="padding:12px;margin-bottom:8px">
+          <div class="ph"><div class="pav" style="background:var(--p1);width:32px;height:32px;font-size:10px">TK</div><div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--txt1)">Temi Kola</div><div style="font-size:10px;color:var(--txt3)">Lagos · 2h · Yoruba</div></div><span class="tag tp" style="font-size:10px">Creator</span></div>
+          <div style="font-size:12px;color:var(--txt2);line-height:1.5;margin-bottom:8px">New beat dropping Friday — Afrobeats vibes only! Support your girl 🎵</div>
+          <div style="background:var(--pl);border-radius:8px;padding:10px;display:flex;align-items:center;gap:8px;margin-bottom:8px"><i class="ti ti-player-play" style="font-size:18px;color:var(--p1)" aria-hidden="true"></i><div style="font-size:11px;color:var(--p1);font-weight:500">Audio preview · 0:42</div></div>
+          <div style="display:flex;gap:12px"><span style="font-size:12px;color:var(--txt3)"><i class="ti ti-heart" aria-hidden="true"></i> 4.2K</span><span style="font-size:12px;color:var(--txt3)"><i class="ti ti-message" aria-hidden="true"></i> 287</span><span style="font-size:12px;color:var(--a1);font-weight:500"><i class="ti ti-coin" aria-hidden="true"></i> Tip</span></div>
+        </div>
+      </div>
+      <div class="pnav">
+        <div class="pni active"><i class="ti ti-home" aria-hidden="true"></i><span>Feed</span></div>
+        <div class="pni"><i class="ti ti-compass" aria-hidden="true"></i><span>Discover</span></div>
+        <div class="pni"><i class="ti ti-plus" aria-hidden="true"></i><span>Create</span></div>
+        <div class="pni"><i class="ti ti-shopping-cart" aria-hidden="true"></i><span>Shop</span></div>
+        <div class="pni"><i class="ti ti-wallet" aria-hidden="true"></i><span>Wallet</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PHONE 2: Creator earnings -->
+<div style="text-align:center">
+  <div style="font-size:11px;color:var(--txt3);margin-bottom:8px;font-weight:500">Creator earnings</div>
+  <div class="pf">
+    <div class="pn"><div class="np2"></div></div>
+    <div class="ps2">
+      <div class="pst"><span>9:41</span><span><i class="ti ti-wifi" style="font-size:11px"></i></span></div>
+      <div class="ptb"><div class="ptbt">Creator Earnings</div><div class="ptbs">May 2026 · AI brand matching active</div></div>
+      <div class="pb">
+        <div style="background:var(--p1);border-radius:var(--rad);padding:16px;color:#fff;margin-bottom:14px">
+          <div style="font-size:11px;opacity:.7">Total earnings</div>
+          <div style="font-family:'Syne',sans-serif;font-size:32px;font-weight:800">KSh 84,200</div>
+          <div style="font-size:11px;opacity:.8;margin-top:2px">+34% vs April</div>
+          <div class="earn-bar" style="margin-top:10px"><div class="eb-fill" style="width:67%"></div></div>
+          <div style="font-size:10px;opacity:.7;margin-top:4px">Monthly target: KSh 125,000</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
+          <div class="csm"><div style="font-size:10px;color:var(--txt3)">Subscriptions</div><div style="font-size:16px;font-weight:700;color:var(--p1);font-family:'Syne',sans-serif">9.2K</div></div>
+          <div class="csm"><div style="font-size:10px;color:var(--txt3)">Tips</div><div style="font-size:16px;font-weight:700;color:var(--a1);font-family:'Syne',sans-serif">4.5K</div></div>
+        </div>
+        <div style="font-size:11px;font-weight:600;color:var(--txt1);margin-bottom:8px">AI brand matches</div>
+        <div style="background:var(--pl);border-radius:8px;padding:12px;margin-bottom:8px">
+          <div style="font-size:10px;color:var(--p1);font-weight:600;margin-bottom:4px"><i class="ti ti-robot" aria-hidden="true"></i> 94% match — Safaricom</div>
+          <div style="font-size:12px;color:var(--txt2);margin-bottom:8px">"Internet kwa Kila Mtu" campaign — up to KSh 28,500</div>
+          <div style="display:flex;gap:6px"><button class="bp" style="font-size:11px;flex:1;justify-content:center;padding:7px">Accept</button><button class="bs" style="font-size:11px;flex:1;justify-content:center;padding:7px">Negotiate</button></div>
+        </div>
+        <div style="font-size:11px;font-weight:600;color:var(--txt1);margin-bottom:6px">Payout to M-Pesa</div>
+        <button class="bp" style="width:100%;justify-content:center;font-size:12px"><i class="ti ti-device-mobile" aria-hidden="true"></i> Withdraw to M-Pesa</button>
+      </div>
+      <div class="pnav">
+        <div class="pni"><i class="ti ti-home" aria-hidden="true"></i><span>Feed</span></div>
+        <div class="pni active"><i class="ti ti-chart-bar" aria-hidden="true"></i><span>Studio</span></div>
+        <div class="pni"><i class="ti ti-plus" aria-hidden="true"></i><span>Create</span></div>
+        <div class="pni"><i class="ti ti-shopping-cart" aria-hidden="true"></i><span>Shop</span></div>
+        <div class="pni"><i class="ti ti-wallet" aria-hidden="true"></i><span>Wallet</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PHONE 3: Commerce / escrow -->
+<div style="text-align:center">
+  <div style="font-size:11px;color:var(--txt3);margin-bottom:8px;font-weight:500">Commerce & escrow</div>
+  <div class="pf">
+    <div class="pn"><div class="np2"></div></div>
+    <div class="ps2">
+      <div class="pst"><span>9:41</span><span><i class="ti ti-wifi" style="font-size:11px"></i></span></div>
+      <div class="ptb"><div class="ptbt">AfriSphere Shop</div><div class="ptbs">Escrow protected · Verified sellers</div></div>
+      <div class="pb">
+        <div style="background:var(--tl);border-radius:8px;padding:10px 12px;margin-bottom:12px;display:flex;align-items:center;gap:8px"><i class="ti ti-shield-check" style="font-size:18px;color:var(--t1)" aria-hidden="true"></i><div style="font-size:11px;color:var(--t1);font-weight:500">All payments held in escrow until delivery confirmed</div></div>
+        <div style="font-size:11px;font-weight:600;color:var(--txt1);margin-bottom:8px">Featured products</div>
+        <div class="market-item" style="padding:8px 0"><div style="display:flex;align-items:center;gap:8px"><div style="width:44px;height:44px;border-radius:8px;background:var(--pl);display:flex;align-items:center;justify-content:center;font-size:20px">👗</div><div><div style="font-size:12px;font-weight:500;color:var(--txt1)">Ankara dress set</div><div class="trust-score" style="font-size:10px"><span class="trust-stars" style="font-size:11px">★★★★★</span> Verified</div></div></div><div><div style="font-size:13px;font-weight:700;color:var(--txt1)">KSh 3,500</div><button class="bp" style="font-size:10px;padding:5px 10px;margin-top:3px">Buy</button></div></div>
+        <div class="market-item" style="padding:8px 0"><div style="display:flex;align-items:center;gap:8px"><div style="width:44px;height:44px;border-radius:8px;background:var(--al);display:flex;align-items:center;justify-content:center;font-size:20px">📱</div><div><div style="font-size:12px;font-weight:500;color:var(--txt1)">Phone accessories</div><div class="trust-score" style="font-size:10px"><span class="trust-stars" style="font-size:11px">★★★★</span> Verified</div></div></div><div><div style="font-size:13px;font-weight:700;color:var(--txt1)">KSh 1,200</div><button class="bp" style="font-size:10px;padding:5px 10px;margin-top:3px">Buy</button></div></div>
+        <div style="margin-top:12px;font-size:11px;font-weight:600;color:var(--txt1);margin-bottom:8px">Order tracking — #ASC-29847</div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:10px;height:10px;border-radius:50%;background:var(--g1);flex-shrink:0"></div><div style="font-size:11px;color:var(--txt1)">Paid to escrow — May 8</div></div>
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:10px;height:10px;border-radius:50%;background:var(--g1);flex-shrink:0"></div><div style="font-size:11px;color:var(--txt1)">Shipped via G4S — May 9</div></div>
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:10px;height:10px;border-radius:50%;background:var(--a1);flex-shrink:0"></div><div style="font-size:11px;color:var(--txt1);font-weight:500">Out for delivery — today</div></div>
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:10px;height:10px;border-radius:50%;background:var(--bd2);flex-shrink:0"></div><div style="font-size:11px;color:var(--txt4)">Confirm receipt — pending</div></div>
+        </div>
+      </div>
+      <div class="pnav">
+        <div class="pni"><i class="ti ti-home" aria-hidden="true"></i><span>Feed</span></div>
+        <div class="pni"><i class="ti ti-chart-bar" aria-hidden="true"></i><span>Studio</span></div>
+        <div class="pni"><i class="ti ti-plus" aria-hidden="true"></i><span>Create</span></div>
+        <div class="pni active"><i class="ti ti-shopping-cart" aria-hidden="true"></i><span>Shop</span></div>
+        <div class="pni"><i class="ti ti-wallet" aria-hidden="true"></i><span>Wallet</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /mw row 1 -->
+
+<div class="mw" style="margin-top:28px">
+
+<!-- PHONE 4: Language + AI translation -->
+<div style="text-align:center">
+  <div style="font-size:11px;color:var(--txt3);margin-bottom:8px;font-weight:500">Language AI & translation</div>
+  <div class="pf">
+    <div class="pn"><div class="np2"></div></div>
+    <div class="ps2">
+      <div class="pst"><span>9:41</span><span><i class="ti ti-wifi" style="font-size:11px"></i></span></div>
+      <div class="ptb"><div class="ptbt">Language Settings</div><div class="ptbs">7 African languages supported</div></div>
+      <div class="pb">
+        <div style="font-size:11px;font-weight:600;color:var(--txt1);margin-bottom:8px">Select your language</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px">
+          <div style="padding:10px;border:2px solid var(--p1);border-radius:8px;text-align:center;background:var(--pl)"><div style="font-size:13px;font-weight:600;color:var(--p1)">Kiswahili</div><div style="font-size:10px;color:var(--txt3)">East Africa</div></div>
+          <div style="padding:10px;border:1.5px solid var(--bd);border-radius:8px;text-align:center"><div style="font-size:13px;font-weight:500">Yoruba</div><div style="font-size:10px;color:var(--txt3)">Nigeria</div></div>
+          <div style="padding:10px;border:1.5px solid var(--bd);border-radius:8px;text-align:center"><div style="font-size:13px;font-weight:500">Hausa</div><div style="font-size:10px;color:var(--txt3)">N. Nigeria</div></div>
+          <div style="padding:10px;border:1.5px solid var(--bd);border-radius:8px;text-align:center"><div style="font-size:13px;font-weight:500">Zulu</div><div style="font-size:10px;color:var(--txt3)">South Africa</div></div>
+          <div style="padding:10px;border:1.5px solid var(--bd);border-radius:8px;text-align:center"><div style="font-size:13px;font-weight:500">Kikuyu</div><div style="font-size:10px;color:var(--txt3)">Kenya</div></div>
+          <div style="padding:10px;border:1.5px solid var(--bd);border-radius:8px;text-align:center"><div style="font-size:13px;font-weight:500">Amharic</div><div style="font-size:10px;color:var(--txt3)">Ethiopia</div></div>
+        </div>
+        <div style="font-size:11px;font-weight:600;color:var(--txt1);margin-bottom:8px">AI translation — live post</div>
+        <div style="background:var(--bg1);border:1px solid var(--bd);border-radius:8px;padding:12px;margin-bottom:8px">
+          <div style="font-size:11px;color:var(--txt3);margin-bottom:4px">Original · Yoruba</div>
+          <div style="font-size:12px;color:var(--txt2)">Ọpọlọpọ eniyan fẹ mọ bii mo ṣe bẹrẹ iṣẹ afọmọ mi.</div>
+        </div>
+        <div style="background:var(--pl);border:1px solid rgba(139,92,246,.2);border-radius:8px;padding:12px;margin-bottom:8px">
+          <div style="font-size:10px;color:var(--p1);font-weight:600;margin-bottom:4px"><i class="ti ti-robot" aria-hidden="true"></i> AI translation · Swahili</div>
+          <div style="font-size:12px;color:var(--txt2)">Watu wengi wanataka kujua jinsi nilivyoanza kazi yangu ya ubunifu.</div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="bp" style="flex:1;justify-content:center;font-size:11px"><i class="ti ti-microphone" aria-hidden="true"></i> Voice-to-text</button>
+          <button class="bs" style="flex:1;justify-content:center;font-size:11px"><i class="ti ti-language" aria-hidden="true"></i> Translate</button>
+        </div>
+      </div>
+      <div class="pnav">
+        <div class="pni"><i class="ti ti-home" aria-hidden="true"></i><span>Feed</span></div>
+        <div class="pni"><i class="ti ti-chart-bar" aria-hidden="true"></i><span>Studio</span></div>
+        <div class="pni"><i class="ti ti-plus" aria-hidden="true"></i><span>Create</span></div>
+        <div class="pni"><i class="ti ti-shopping-cart" aria-hidden="true"></i><span>Shop</span></div>
+        <div class="pni active"><i class="ti ti-user" aria-hidden="true"></i><span>Profile</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PHONE 5: Hyperlocal + nearby -->
+<div style="text-align:center">
+  <div style="font-size:11px;color:var(--txt3);margin-bottom:8px;font-weight:500">Hyperlocal discovery</div>
+  <div class="pf">
+    <div class="pn"><div class="np2"></div></div>
+    <div class="ps2">
+      <div class="pst"><span>9:41</span><span><i class="ti ti-wifi" style="font-size:11px"></i></span></div>
+      <div class="ptb"><div class="ptbt">Near You</div><div class="ptbs">Nairobi · Westlands · 5km radius</div></div>
+      <div class="pb">
+        <div style="background:var(--bg1);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;margin-bottom:12px;display:flex;align-items:center;gap:8px"><i class="ti ti-map-pin" style="font-size:16px;color:var(--p1)" aria-hidden="true"></i><span style="font-size:12px;color:var(--txt2)">Nairobi, Westlands</span><i class="ti ti-chevron-down" style="font-size:14px;color:var(--txt4);margin-left:auto" aria-hidden="true"></i></div>
+        <div style="font-size:11px;font-weight:600;color:var(--txt1);margin-bottom:8px">Nearby creators</div>
+        <div class="creator-card" style="padding:10px;margin-bottom:6px"><div class="av" style="background:var(--p1);color:#fff;width:36px;height:36px;font-size:11px">KC</div><div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--txt1)">Kwame Chirwa</div><div style="font-size:10px;color:var(--txt3)">Tech · 1.2km away · 95K followers</div></div><button class="bp" style="font-size:10px;padding:5px 10px">Follow</button></div>
+        <div class="creator-card" style="padding:10px;margin-bottom:12px"><div class="av" style="background:#0f766e;color:#fff;width:36px;height:36px;font-size:11px">NM</div><div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--txt1)">Njeri Mwangi</div><div style="font-size:10px;color:var(--txt3)">Fashion · 2.8km · 44K followers</div></div><button class="bp" style="font-size:10px;padding:5px 10px">Follow</button></div>
+        <div style="font-size:11px;font-weight:600;color:var(--txt1);margin-bottom:8px">Nearby businesses</div>
+        <div class="row" style="padding:8px 0"><i class="ti ti-building-store" style="font-size:16px;color:var(--t1)" aria-hidden="true"></i><div style="flex:1;margin-left:8px"><div style="font-size:12px;font-weight:500;color:var(--txt1)">StyleKE — Verified seller</div><div style="font-size:10px;color:var(--txt3)">1.8km · 4.9★ · 148 sales</div></div><span class="tag tt" style="font-size:10px">Verified</span></div>
+        <div class="row" style="padding:8px 0;border-bottom:none"><i class="ti ti-calendar-event" style="font-size:16px;color:var(--p1)" aria-hidden="true"></i><div style="flex:1;margin-left:8px"><div style="font-size:12px;font-weight:500;color:var(--txt1)">Nairobi Tech Meetup</div><div style="font-size:10px;color:var(--txt3)">May 15 · iHub · 3.2km</div></div><span class="tag tp" style="font-size:10px">Event</span></div>
+      </div>
+      <div class="pnav">
+        <div class="pni"><i class="ti ti-home" aria-hidden="true"></i><span>Feed</span></div>
+        <div class="pni active"><i class="ti ti-map-pin" aria-hidden="true"></i><span>Nearby</span></div>
+        <div class="pni"><i class="ti ti-plus" aria-hidden="true"></i><span>Create</span></div>
+        <div class="pni"><i class="ti ti-shopping-cart" aria-hidden="true"></i><span>Shop</span></div>
+        <div class="pni"><i class="ti ti-wallet" aria-hidden="true"></i><span>Wallet</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PHONE 6: Safety + wellness -->
+<div style="text-align:center">
+  <div style="font-size:11px;color:var(--txt3);margin-bottom:8px;font-weight:500">Safety & wellness</div>
+  <div class="pf">
+    <div class="pn"><div class="np2"></div></div>
+    <div class="ps2">
+      <div class="pst"><span>9:41</span><span><i class="ti ti-wifi" style="font-size:11px"></i></span></div>
+      <div class="ptb"><div class="ptbt">Safety Centre</div><div class="ptbs">AI moderation · Wellness</div></div>
+      <div class="pb">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
+          <div class="csm"><div style="font-size:10px;color:var(--txt3)">Reviewed today</div><div style="font-size:18px;font-weight:700;font-family:'Syne',sans-serif;color:var(--txt1)">14.8K</div></div>
+          <div class="csm"><div style="font-size:10px;color:var(--txt3)">AI accuracy</div><div style="font-size:18px;font-weight:700;font-family:'Syne',sans-serif;color:var(--g1)">91%</div></div>
+        </div>
+        <div style="font-size:11px;font-weight:600;color:var(--txt1);margin-bottom:8px">Languages moderated</div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px">
+          <span class="tag tp" style="font-size:10px">Swahili</span><span class="tag tp" style="font-size:10px">Yoruba</span><span class="tag tp" style="font-size:10px">Hausa</span><span class="tag tp" style="font-size:10px">Zulu</span><span class="tag tp" style="font-size:10px">Kikuyu</span><span class="tag tp" style="font-size:10px">Luo</span><span class="tag tp" style="font-size:10px">Amharic</span>
+        </div>
+        <div style="font-size:11px;font-weight:600;color:var(--txt1);margin-bottom:8px">Wellness communities</div>
+        <div style="background:var(--pl);border-radius:8px;padding:12px;margin-bottom:8px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><i class="ti ti-heart" style="font-size:18px;color:var(--p1)" aria-hidden="true"></i><div><div style="font-size:12px;font-weight:600;color:var(--p1)">Youth mental health</div><div style="font-size:10px;color:var(--txt3)">Anonymous · 2.4K members</div></div></div>
+          <div style="font-size:11px;color:var(--txt2);margin-bottom:8px">Safe, anonymous space. AI moderated. Professional referrals available.</div>
+          <button class="bp" style="width:100%;justify-content:center;font-size:11px">Join safely</button>
+        </div>
+        <div style="font-size:11px;font-weight:600;color:var(--txt1);margin-bottom:6px">Your safety tools</div>
+        <div class="row" style="padding:7px 0"><i class="ti ti-flag" style="font-size:15px;color:var(--r1)" aria-hidden="true"></i><div style="flex:1;margin-left:8px;font-size:12px;color:var(--txt1)">Report content</div><i class="ti ti-chevron-right" style="font-size:14px;color:var(--txt4)" aria-hidden="true"></i></div>
+        <div class="row" style="padding:7px 0;border-bottom:none"><i class="ti ti-lock" style="font-size:15px;color:var(--p1)" aria-hidden="true"></i><div style="flex:1;margin-left:8px;font-size:12px;color:var(--txt1)">Privacy controls</div><i class="ti ti-chevron-right" style="font-size:14px;color:var(--txt4)" aria-hidden="true"></i></div>
+      </div>
+      <div class="pnav">
+        <div class="pni"><i class="ti ti-home" aria-hidden="true"></i><span>Feed</span></div>
+        <div class="pni"><i class="ti ti-chart-bar" aria-hidden="true"></i><span>Studio</span></div>
+        <div class="pni"><i class="ti ti-plus" aria-hidden="true"></i><span>Create</span></div>
+        <div class="pni"><i class="ti ti-shopping-cart" aria-hidden="true"></i><span>Shop</span></div>
+        <div class="pni active"><i class="ti ti-shield" aria-hidden="true"></i><span>Safety</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /mw row 2 -->
+</div><!-- /mobile-pages -->
+
+</div><!-- /shell -->
+
+<script>
+const wPages=['w-feed','w-creator','w-commerce','w-wallet','w-safety'];
+const wLabels=['Feed & Discovery','Creator Studio','Commerce & Escrow','Wallet & Payments','Safety & Moderation'];
+let curView='web';
+
+function setView(v){
+  curView=v;
+  document.querySelectorAll('.vb').forEach(b=>b.classList.toggle('active',b.textContent.toLowerCase().includes(v==='web'?'web':'mobile')));
+  document.getElementById('web-pages').style.display=v==='web'?'block':'none';
+  document.getElementById('mobile-pages').style.display=v==='mobile'?'block':'none';
+  buildNav();
+  if(v==='web') showPage('w-feed');
+}
+
+function buildNav(){
+  const nav=document.getElementById('navp');
+  nav.innerHTML='';
+  if(curView==='web'){
+    wLabels.forEach((l,i)=>{
+      const b=document.createElement('button');
+      b.className='np'+(i===0?' active':'');
+      b.textContent=l;
+      b.onclick=()=>showPage(wPages[i]);
+      nav.appendChild(b);
+    });
+  } else {
+    const info=document.createElement('div');
+    info.style.cssText='font-size:12px;color:var(--txt3);padding:6px 12px;background:var(--bg2);border-radius:20px;border:1px solid var(--bd)';
+    info.innerHTML='<i class="ti ti-info-circle" style="font-size:14px;vertical-align:-2px;margin-right:4px"></i>Showing all 6 mobile screens · Scroll to explore all objectives';
+    nav.appendChild(info);
+  }
+}
+
+function showPage(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById(id);
+  if(el) el.classList.add('active');
+  document.querySelectorAll('.np').forEach((p,i)=>{p.classList.toggle('active',wPages[i]===id)});
+}
+buildNav();
+</script>
